@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anosly Tech - Premium PC & Gaming Store</title>
+    <!-- Fonts for English and Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="container header-container">
+            <div class="logo brand-logo" onclick="app.goHome()"><img src="logo.png" alt="Anosly Tech Logo" class="store-logo"> <span class="brand-text">Anosly Tech</span></div>
+            
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="بحث..." data-i18n="searchPlaceholder" data-i18n-attr="placeholder">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <nav class="top-nav">
+                    <ul class="nav-links">
+                        <li class="dropdown-trigger">
+                            <a href="#" data-i18n="pcParts">PC Parts</a>
+                            <ul class="mega-dropdown glass-panel vertical-menu">
+                                <li class="flyout-trigger">
+                                    <a href="#"><span data-i18n="processors">Processors</span> <i class="fas fa-chevron-right"></i></a>
+                                    <div class="flyout-menu glass-panel">
+                                        <button class="btn btn-outline" onclick="window.location.href='?category=cpu&brand=Intel'">Intel</button>
+                                        <button class="btn btn-outline" onclick="window.location.href='?category=cpu&brand=AMD'">AMD</button>
+                                    </div>
+                                </li>
+                                <li class="flyout-trigger">
+                                    <a href="#"><span data-i18n="gpu">Graphics Cards</span> <i class="fas fa-chevron-right"></i></a>
+                                    <div class="flyout-menu glass-panel">
+                                        <button class="btn btn-outline" onclick="window.location.href='?category=gpu&brand=NVIDIA'">NVIDIA</button>
+                                        <button class="btn btn-outline" onclick="window.location.href='?category=gpu&brand=AMD'">AMD</button>
+                                    </div>
+                                </li>
+                                <li><a href="?category=motherboard" class="simple-link" data-i18n="motherboards">Motherboards</a></li>
+                                <li><a href="?category=ram" class="simple-link" data-i18n="ram">RAM</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-trigger">
+                            <a href="#" data-i18n="accessories">Accessories</a>
+                            <ul class="mega-dropdown glass-panel vertical-menu">
+                                <li><a href="?category=keyboard" class="simple-link" data-i18n="keyboards">Keyboards</a></li>
+                                <li><a href="?category=mouse" class="simple-link" data-i18n="mice">Mice</a></li>
+                                <li><a href="?category=headset" class="simple-link" data-i18n="headsets">Headsets</a></li>
+                                <li><a href="?category=ups" class="simple-link" data-i18n="ups">UPS</a></li>
+                                <li><a href="?category=chair" class="simple-link" data-i18n="chairs">Chairs</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#" onclick="app.goToSection('featured-build')" data-i18n="featuredBuilds">Featured Builds</a></li>
+                        <li><a href="#" data-i18n="buildPc">Build Your PC</a></li>
+                    </ul>
+                </nav>
+                <button class="icon-btn cart-btn" onclick="app.toggleCartView()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+                </button>
+                <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle Menu"><i class="fas fa-ellipsis-v"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Side Hamburger Menu -->
+    <div id="sideMenu" class="side-menu">
+        <div class="side-menu-header">
+            <div class="logo brand-logo"><img src="logo.png" alt="Anosly Tech Logo" class="store-logo"> <span class="brand-text">Anosly Tech</span></div>
+            <button id="closeMenu" class="icon-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="side-menu-content">
+            <a href="#" data-i18n="aboutUs" class="side-link">About Us</a>
+            <a href="#" data-i18n="contact" class="side-link">Contact</a>
+            
+            <!-- ADMIN FORM INTEGRATION -->
+            <a href="#" id="toggleAdminBtn" class="side-link" onclick="document.getElementById('adminFormContainer').style.display = document.getElementById('adminFormContainer').style.display === 'none' ? 'block' : 'none'; return false;">
+                <i class="fas fa-plus-circle"></i> <span data-i18n="addProduct">Add Product</span>
+            </a>
+            
+            <div id="adminFormContainer" style="display: none; padding: 15px; background: rgba(0,0,0,0.05); border-radius: 8px; margin-top: 10px; border: 1px solid var(--border-color);">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label style="font-size: 0.85rem; display: block; margin-bottom: 5px; color: var(--text-color);">Product Name</label>
+                    <input type="text" id="adminProductName" class="form-control" style="padding: 8px; font-size: 0.9rem;" placeholder="e.g., Intel Core i9">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label style="font-size: 0.85rem; display: block; margin-bottom: 5px; color: var(--text-color);">Price (Number)</label>
+                    <input type="number" id="adminProductPrice" class="form-control" style="padding: 8px; font-size: 0.9rem;" placeholder="e.g., 589">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label style="font-size: 0.85rem; display: block; margin-bottom: 5px; color: var(--text-color);">Category</label>
+                    <select id="adminProductCategory" class="form-control" style="padding: 8px; font-size: 0.9rem;">
+                        <option value="cpu">Processors</option>
+                        <option value="gpu">Graphics Cards</option>
+                        <option value="motherboard">Motherboards</option>
+                        <option value="ram">RAM</option>
+                        <option value="keyboard">Keyboards</option>
+                        <option value="mouse">Mice</option>
+                        <option value="headset">Headsets</option>
+                        <option value="chair">Chairs</option>
+                        <option value="ups">UPS</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label style="font-size: 0.85rem; display: block; margin-bottom: 5px; color: var(--text-color);">Brand</label>
+                    <input type="text" id="adminProductBrand" class="form-control" style="padding: 8px; font-size: 0.9rem;" placeholder="e.g., Intel">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="font-size: 0.85rem; display: block; margin-bottom: 5px; color: var(--text-color);">Image URL</label>
+                    <input type="url" id="adminProductImage" class="form-control" style="padding: 8px; font-size: 0.9rem;" placeholder="https://...">
+                </div>
+                <button id="add-product-btn" class="btn btn-primary btn-full" style="padding: 8px; font-size: 0.9rem;">Add Product</button>
+            </div>
+            
+            <div class="side-menu-divider"></div>
+            
+            <div class="side-menu-settings">
+                <div class="setting-item">
+                    <span data-i18n="language">Language</span>
+                    <button id="sideLangToggle" class="btn-toggle">عربي</button>
+                </div>
+                <div class="setting-item">
+                    <span data-i18n="appearance">Appearance</span>
+                    <select id="themeSelect" class="theme-select">
+                        <option value="light" data-i18n="lightMode">Light</option>
+                        <option value="dark" data-i18n="darkMode">Dark</option>
+                        <option value="auto" data-i18n="systemAuto">System Auto</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <!-- Main Home View -->
+    <main id="home-view" class="container view active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 data-i18n="heroTitle">Next-Gen Performance</h1>
+                <p data-i18n="heroSub">Upgrade your battle station with the latest hardware.</p>
+                <button class="btn btn-primary btn-large" data-i18n="shopNow" onclick="document.getElementById('new-arrivals').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+            </div>
+            <div class="hero-img-container">
+                <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Gaming PC Build" class="hero-img">
+            </div>
+        </section>
+
+        <!-- Trust Bar -->
+        <section class="trust-bar fade-in-section glass-panel">
+            <div class="trust-item"><i class="fas fa-shield-alt"></i> <span data-i18n="realWarranty">Real Warranty</span></div>
+            <div class="trust-item"><i class="fas fa-shipping-fast"></i> <span data-i18n="fastDelivery">Fast Delivery</span></div>
+            <div class="trust-item"><i class="fas fa-headset"></i> <span data-i18n="techSupport">Specialized Support</span></div>
+        </section>
+
+        <!-- Firestore Products (Real-time) -->
+        <section id="firestore-products" class="section fade-in-section">
+            <h2 class="section-title" data-i18n="newArrivals">Products</h2>
+            <div class="Category" style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: center;">
+                <button class="category-tab active btn btn-outline" data-cat="all">الكل</button>
+                <button class="category-tab btn btn-outline" data-cat="cpu">CPU</button>
+                <button class="category-tab btn btn-outline" data-cat="gpu">GPU</button>
+                <button class="category-tab btn btn-outline" data-cat="ram">RAM</button>
+            </div>
+            <div class="grid" id="products-container">
+                <!-- Products rendered in real-time from Firestore -->
+            </div>
+        </section>
+
+        <!-- Featured Build Section -->
+        <section id="featured-build" class="section featured-build-section fade-in-section glass-panel">
+            <div class="featured-build-content">
+                <h2 data-i18n="buildOfMonth">Build of the Month</h2>
+                <h3 class="build-name">The Obsidian Apex</h3>
+                <ul class="build-specs">
+                    <li><i class="fas fa-microchip"></i> <span>Intel Core i9-14900K</span></li>
+                    <li><i class="fas fa-memory"></i> <span>64GB Corsair Dominator DDR5</span></li>
+                    <li><i class="fas fa-gamepad"></i> <span>NVIDIA GeForce RTX 4090 24GB</span></li>
+                    <li><i class="fas fa-hdd"></i> <span>4TB NVMe Gen5 SSD</span></li>
+                </ul>
+                <button class="btn btn-primary" data-i18n="viewBuild">View Build Details</button>
+            </div>
+            <div class="featured-build-image">
+                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Featured Build">
+            </div>
+        </section>
+
+        <!-- Components Section -->
+        <section id="components-section" class="section fade-in-section" style="display: none;">
+            <h2 class="section-title" data-i18n="pcParts">PC Parts</h2>
+            <div class="grid" id="components-grid">
+                <!-- Products dynamically inserted via JS -->
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section id="new-arrivals" class="section fade-in-section">
+            <h2 class="section-title" data-i18n="newArrivals">New Arrivals</h2>
+            <div class="grid" id="new-arrivals-grid">
+                <!-- Products dynamically inserted via JS -->
+            </div>
+        </section>
+
+        <!-- Accessories Section -->
+        <section id="accessories-section" class="section fade-in-section">
+            <div class="section-header-flex">
+                <h2 class="section-title" data-i18n="accessories">Accessories</h2>
+                <div class="filter-bar primary-filters">
+                    <button class="filter-btn active" data-filter="all" data-i18n="all">All</button>
+                    <button class="filter-btn" data-filter="mouse" data-i18n="mice">Mice</button>
+                    <button class="filter-btn" data-filter="keyboard" data-i18n="keyboards">Keyboards</button>
+                    <button class="filter-btn" data-filter="headset" data-i18n="headsets">Headsets</button>
+                    <button class="filter-btn" data-filter="chair" data-i18n="chairs">Chairs</button>
+                    <button class="filter-btn" data-filter="ups" data-i18n="ups">UPS</button>
+                </div>
+            </div>
+            <div class="secondary-filters" id="secondary-filters" style="display: none; gap: 10px; margin-bottom: 30px; flex-wrap: wrap;">
+                <!-- Dynamic filters inserted here -->
+            </div>
+            <div class="grid" id="accessories-grid">
+                <!-- Products dynamically inserted via JS -->
+            </div>
+        </section>
+
+        <!-- Hot Deals Section -->
+        <section class="section fade-in-section">
+            <h2 class="section-title" data-i18n="hotDeals">Hot Deals</h2>
+            <div class="grid" id="hot-deals-grid">
+                <!-- Products dynamically inserted via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Compare Drawer -->
+    <div id="compareDrawer" class="compare-drawer glass-panel">
+        <div class="drawer-header">
+            <h4 data-i18n="compareItems">Compare Items</h4>
+            <button class="icon-btn-small" onclick="app.clearComparison()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-items" id="compareDrawerItems">
+            <!-- Items injected by JS -->
+        </div>
+        <button class="btn btn-primary" onclick="app.goToCompare()" data-i18n="compareNow" id="compareNowBtn" disabled>Compare Now</button>
+    </div>
+
+    <!-- New Category View -->
+    <main id="category-view" class="container view" style="display: none;">
+        <div class="category-header fade-in-section">
+            <h1 class="section-title" id="categoryTitle">Category</h1>
+            <div class="horizontal-taskbar primary-filters" id="brandTaskbar">
+                <!-- Javascript populates this -->
+            </div>
+        </div>
+        <div class="grid fade-in-section" id="category-grid">
+            <!-- Products -->
+        </div>
+    </main>
+
+    <!-- Cart View -->
+    <main id="cart-view" class="container view" style="display: none;">
+        <div class="category-header fade-in-section" style="margin-bottom: 30px;">
+            <h1 class="section-title" data-i18n="myCart">My Cart</h1>
+            <button class="btn btn-outline" onclick="app.goHome()"><i class="fas fa-arrow-left"></i> <span data-i18n="back">Back to Store</span></button>
+        </div>
+        <div class="cart-container fade-in-section">
+            <div class="cart-items" id="cartItemsContainer">
+                <!-- Cart items injected via JS -->
+            </div>
+            <div class="cart-summary">
+                <h3 data-i18n="orderSummary">Order Summary</h3>
+                <div class="summary-row">
+                    <span data-i18n="subtotal">Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span data-i18n="total">Total</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-full mt-auto" data-i18n="checkout">Proceed to Checkout</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-content glass-panel fade-in-section is-visible">
+            <button class="icon-btn-small modal-close" onclick="app.closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+                <div class="modal-img-wrap">
+                    <img id="modalImg" src="" alt="Product">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <div class="card-price" id="modalPrice"></div>
+                    <div class="specs-table" id="modalSpecs"></div>
+                    <button class="btn btn-primary btn-full mt-auto" data-i18n="addToCart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Toast Notification -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
